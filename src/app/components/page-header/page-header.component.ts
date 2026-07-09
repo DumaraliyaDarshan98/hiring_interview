@@ -1,19 +1,30 @@
 import { Component, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { BRAND } from '../../constants/brand.constants';
 
 @Component({
   selector: 'app-page-header',
   standalone: true,
-  imports: [MatIconModule],
   template: `
     <header class="page-header">
       <div class="page-header__brand">
-        <div class="page-header__logo">
-          <mat-icon>hub</mat-icon>
-        </div>
+        <a
+          class="page-header__logo"
+          [href]="brand.websiteUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img [src]="brand.logo" [alt]="brand.name" />
+        </a>
         <div class="page-header__text">
-          <h1 class="page-header__company">WhyQNext</h1>
-          <p class="page-header__tagline">Build the Next Generation IT Solutions</p>
+          <h1 class="page-header__company">{{ brand.name }}</h1>
+          <a
+            class="page-header__website"
+            [href]="brand.websiteUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ brand.website }}
+          </a>
         </div>
       </div>
       @if (subtitle()) {
@@ -24,5 +35,6 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './page-header.component.scss',
 })
 export class PageHeaderComponent {
+  readonly brand = BRAND;
   readonly subtitle = input<string>('');
 }
