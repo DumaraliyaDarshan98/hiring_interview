@@ -1,0 +1,43 @@
+<div class="success">
+  <div class="success__bg-shapes">
+    <div class="success__shape success__shape--1"></div>
+    <div class="success__shape success__shape--2"></div>
+  </div>
+
+  <div class="success__content">
+    <app-page-header />
+
+    <app-glass-card class="success__card">
+      <div class="success__icon-wrapper">
+        <div class="success__icon-ring"></div>
+        <div class="success__icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+      </div>
+
+      <h2 class="success__title">Submission Successful!</h2>
+
+      <p class="success__message">
+        Thank you for your submission. Our recruitment team will review your assessment
+        and contact you if your profile is shortlisted.
+      </p>
+
+      <div class="success__details">
+        <div class="success__detail">
+          <mat-icon>verified</mat-icon>
+          <span>Assessment Received</span>
+        </div>
+        <div class="success__detail">
+          <mat-icon>schedule</mat-icon>
+          <span>Under Review</span>
+        </div>
+        <div class="success__detail">
+          <mat-icon>mail</mat-icon>
+          <span>We'll Be In Touch</span>
+        </div>
+      </div>
+    </app-glass-card>
+
+    <p class="success__footer">© {{ currentYear }} WhyQNext. All rights reserved.</p>
+  </div>
+</div>

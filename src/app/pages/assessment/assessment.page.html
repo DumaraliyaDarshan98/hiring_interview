@@ -1,0 +1,148 @@
+<div class="assessment">
+  <div class="assessment__bg-shapes">
+    <div class="assessment__shape assessment__shape--1"></div>
+    <div class="assessment__shape assessment__shape--2"></div>
+  </div>
+
+  <div class="assessment__content">
+    <app-page-header subtitle="Developer Hiring Assessment" />
+
+    <form [formGroup]="candidateForm" (ngSubmit)="submitAssessment()">
+      <app-glass-card class="assessment__section">
+        <div class="assessment__section-header">
+          <mat-icon>person</mat-icon>
+          <h2>Candidate Information</h2>
+        </div>
+
+        <div class="assessment__form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="fullName" placeholder="John Doe" />
+            @if (candidateForm.get('fullName')?.hasError('required') && candidateForm.get('fullName')?.touched) {
+              <mat-error>Full name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="john@example.com" />
+            @if (candidateForm.get('email')?.hasError('required') && candidateForm.get('email')?.touched) {
+              <mat-error>Email is required</mat-error>
+            }
+            @if (candidateForm.get('email')?.hasError('email') && candidateForm.get('email')?.touched) {
+              <mat-error>Enter a valid email address</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Mobile Number</mat-label>
+            <input matInput formControlName="mobile" placeholder="9876543210" />
+            @if (candidateForm.get('mobile')?.hasError('required') && candidateForm.get('mobile')?.touched) {
+              <mat-error>Mobile number is required</mat-error>
+            }
+            @if (candidateForm.get('mobile')?.hasError('pattern') && candidateForm.get('mobile')?.touched) {
+              <mat-error>Enter a valid 10-digit mobile number</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city" placeholder="Mumbai" />
+            @if (candidateForm.get('city')?.hasError('required') && candidateForm.get('city')?.touched) {
+              <mat-error>City is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Years of Experience</mat-label>
+            <input matInput formControlName="yearsOfExperience" type="number" min="0" max="50" />
+            @if (candidateForm.get('yearsOfExperience')?.hasError('required') && candidateForm.get('yearsOfExperience')?.touched) {
+              <mat-error>Experience is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Current Company</mat-label>
+            <input matInput formControlName="currentCompany" placeholder="Company Name" />
+            @if (candidateForm.get('currentCompany')?.hasError('required') && candidateForm.get('currentCompany')?.touched) {
+              <mat-error>Current company is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Current CTC</mat-label>
+            <input matInput formControlName="currentCtc" placeholder="e.g. 8 LPA" />
+            @if (candidateForm.get('currentCtc')?.hasError('required') && candidateForm.get('currentCtc')?.touched) {
+              <mat-error>Current CTC is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Expected CTC</mat-label>
+            <input matInput formControlName="expectedCtc" placeholder="e.g. 12 LPA" />
+            @if (candidateForm.get('expectedCtc')?.hasError('required') && candidateForm.get('expectedCtc')?.touched) {
+              <mat-error>Expected CTC is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Notice Period</mat-label>
+            <input matInput formControlName="noticePeriod" placeholder="e.g. 30 days" />
+            @if (candidateForm.get('noticePeriod')?.hasError('required') && candidateForm.get('noticePeriod')?.touched) {
+              <mat-error>Notice period is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="assessment__full-width">
+            <mat-label>Skills</mat-label>
+            <textarea
+              matInput
+              formControlName="skills"
+              rows="3"
+              placeholder="React, Node.js, MongoDB, CSS..."
+            ></textarea>
+            @if (candidateForm.get('skills')?.hasError('required') && candidateForm.get('skills')?.touched) {
+              <mat-error>Skills are required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </app-glass-card>
+
+      <app-glass-card class="assessment__section">
+        <div class="assessment__section-header">
+          <mat-icon>quiz</mat-icon>
+          <h2>Technical Assessment</h2>
+        </div>
+
+        <div class="assessment__questions">
+          @for (question of questions; track question.id) {
+            <app-question-card
+              [question]="question"
+              [answer]="answers()[question.id] || ''"
+              (answerChange)="updateAnswer(question.id, $event)"
+            />
+          }
+        </div>
+      </app-glass-card>
+
+      <div class="assessment__submit">
+        <button
+          mat-flat-button
+          type="submit"
+          class="assessment__submit-btn"
+          [disabled]="isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <mat-spinner diameter="22" />
+            <span>Submitting...</span>
+          } @else {
+            <span class="btn-content">
+              <mat-icon>send</mat-icon>
+              <span>Submit Assessment</span>
+            </span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

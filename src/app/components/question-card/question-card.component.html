@@ -1,0 +1,34 @@
+<div class="question-card">
+  <div class="question-card__header">
+    <span class="question-card__number">Q{{ question().id }}</span>
+    <span class="question-card__topic">{{ question().topic }}</span>
+    <span class="question-card__type">{{ question().type === 'mcq' ? 'MCQ' : 'Text Answer' }}</span>
+  </div>
+
+  <p class="question-card__text">{{ question().question }}</p>
+
+  @if (question().type === 'mcq' && question().options) {
+    <mat-radio-group
+      class="question-card__options"
+      [value]="answer()"
+      (change)="onAnswerChange($event.value)"
+    >
+      @for (option of question().options; track option) {
+        <mat-radio-button class="question-card__option" [value]="option">
+          {{ option }}
+        </mat-radio-button>
+      }
+    </mat-radio-group>
+  } @else {
+    <mat-form-field appearance="outline" class="question-card__textarea">
+      <mat-label>Your answer</mat-label>
+      <textarea
+        matInput
+        rows="4"
+        [value]="answer()"
+        (input)="onAnswerChange($any($event.target).value)"
+        placeholder="Type your answer here..."
+      ></textarea>
+    </mat-form-field>
+  }
+</div>

@@ -1,0 +1,60 @@
+<div class="landing">
+  <div class="landing__bg-shapes">
+    <div class="landing__shape landing__shape--1"></div>
+    <div class="landing__shape landing__shape--2"></div>
+    <div class="landing__shape landing__shape--3"></div>
+  </div>
+
+  <div class="landing__content">
+    <app-page-header />
+
+    <app-glass-card [hoverable]="true" class="landing__hero">
+      <div class="landing__hero-icon">
+        <mat-icon>assignment</mat-icon>
+      </div>
+
+      <h2 class="landing__title">Welcome to WhyQNext</h2>
+      <h3 class="landing__assessment-title">Developer Hiring Assessment</h3>
+
+      <p class="landing__description">
+        Thank you for your interest in joining our team. This technical assessment is designed
+        to evaluate your knowledge across React, CSS, MongoDB, and Node.js. Please complete
+        all sections carefully — your responses help us understand your skills and experience.
+      </p>
+
+      <div class="landing__features">
+        <div class="landing__feature">
+          <mat-icon>quiz</mat-icon>
+          <span>10 Technical Questions</span>
+        </div>
+        <div class="landing__feature">
+          <mat-icon>code</mat-icon>
+          <span>React, CSS, MongoDB & Node.js</span>
+        </div>
+        <div class="landing__feature">
+          <mat-icon>schedule</mat-icon>
+          <span>Take Your Time</span>
+        </div>
+      </div>
+
+      <button
+        mat-flat-button
+        class="landing__cta"
+        [disabled]="isLoading()"
+        (click)="startAssessment()"
+      >
+        @if (isLoading()) {
+          <mat-spinner diameter="22" />
+          <span>Preparing Assessment...</span>
+        } @else {
+          <span class="btn-content">
+            <mat-icon>play_arrow</mat-icon>
+            <span>Start Assessment</span>
+          </span>
+        }
+      </button>
+    </app-glass-card>
+
+    <p class="landing__footer">© {{ currentYear }} WhyQNext. All rights reserved.</p>
+  </div>
+</div>
