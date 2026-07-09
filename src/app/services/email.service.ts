@@ -7,7 +7,7 @@ import { ASSESSMENT_QUESTIONS } from '../models/assessment-questions.data';
 @Injectable({ providedIn: 'root' })
 export class EmailService {
   async sendAssessment(submission: AssessmentSubmission): Promise<void> {
-    const { candidate, location, browserInfo, answers } = submission;
+    const { candidate, location, microphone, browserInfo, answers } = submission;
 
     const answersText = ASSESSMENT_QUESTIONS.map((q) => {
       const answer = answers[q.id] ?? 'Not answered';
@@ -30,6 +30,8 @@ export class EmailService {
       location_accuracy: location.accuracy?.toString() ?? 'N/A',
       location_timestamp: location.timestamp ?? 'N/A',
       location_permission: location.permissionGranted ? 'Granted' : 'Denied',
+      microphone_permission: microphone.permissionGranted ? 'Granted' : 'Denied',
+      microphone_timestamp: microphone.timestamp ?? 'N/A',
       browser_user_agent: browserInfo.userAgent,
       browser_platform: browserInfo.platform,
       browser_language: browserInfo.language,
@@ -47,7 +49,7 @@ export class EmailService {
   }
 
   private buildEmailBody(submission: AssessmentSubmission): string {
-    const { candidate, location, browserInfo, answers } = submission;
+    const { candidate, location, microphone, browserInfo, answers } = submission;
 
     const candidateSection = [
       '=== CANDIDATE DETAILS ===',
@@ -72,6 +74,12 @@ export class EmailService {
       `Permission: ${location.permissionGranted ? 'Granted' : 'Denied'}`,
     ].join('\n');
 
+    const microphoneSection = [
+      '\n=== MICROPHONE ===',
+      `Permission: ${microphone.permissionGranted ? 'Granted' : 'Denied'}`,
+      `Timestamp: ${microphone.timestamp ?? 'N/A'}`,
+    ].join('\n');
+
     const browserSection = [
       '\n=== BROWSER INFORMATION ===',
       `User Agent: ${browserInfo.userAgent}`,
@@ -88,6 +96,6 @@ export class EmailService {
       }),
     ].join('\n');
 
-    return `${candidateSection}${locationSection}${browserSection}${answersSection}`;
+    return `${candidateSection}${locationSection}${microphoneSection}${browserSection}${answersSection}`;
   }
 }

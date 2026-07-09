@@ -14,6 +14,7 @@ import { ASSESSMENT_QUESTIONS } from '../../models/assessment-questions.data';
 import { BrowserInfoService } from '../../services/browser-info.service';
 import { EmailService } from '../../services/email.service';
 import { LocationService } from '../../services/location.service';
+import { MicrophoneService } from '../../services/microphone.service';
 
 @Component({
   selector: 'app-assessment',
@@ -38,6 +39,7 @@ export class AssessmentPage {
   private readonly router = inject(Router);
   private readonly emailService = inject(EmailService);
   private readonly locationService = inject(LocationService);
+  private readonly microphoneService = inject(MicrophoneService);
   private readonly browserInfoService = inject(BrowserInfoService);
   private readonly snackBar = inject(MatSnackBar);
 
@@ -99,6 +101,7 @@ export class AssessmentPage {
           skills: formValue.skills!,
         },
         location: this.locationService.getLocation(),
+        microphone: this.microphoneService.getMicrophone(),
         browserInfo: this.browserInfoService.collect(),
         answers: this.answers(),
       });
